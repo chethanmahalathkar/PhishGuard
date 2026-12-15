@@ -1,0 +1,429 @@
+{
+  "dataset": {
+    "total_raw_rows": 235795,
+    "unique_domains_total": 219094,
+    "benchmark_total": 30000,
+    "benchmark_legit": 27000,
+    "benchmark_phish": 3000,
+    "prevalence_pct": 10.0,
+    "train_size": 24000,
+    "test_size": 6000,
+    "train_phish": 2371,
+    "test_phish": 629,
+    "excluded_https_ks": 0.5543,
+    "excluded_path_ks": 0.5357
+  },
+  "ks_top10": [
+    {
+      "feature": "num_subdomains",
+      "ks_stat": 0.4396351579692347,
+      "p_value": 0.0
+    },
+    {
+      "feature": "char_continuation_rate",
+      "ks_stat": 0.43347108895673064,
+      "p_value": 0.0
+    },
+    {
+      "feature": "num_digits_host",
+      "ks_stat": 0.3681798062370727,
+      "p_value": 2.6052811961081396e-260
+    },
+    {
+      "feature": "digit_ratio_host",
+      "ks_stat": 0.3681798062370727,
+      "p_value": 2.6052811961081396e-260
+    },
+    {
+      "feature": "host_len",
+      "ks_stat": 0.36424597784200996,
+      "p_value": 1.325911791328202e-254
+    },
+    {
+      "feature": "host_entropy",
+      "ks_stat": 0.347388133997502,
+      "p_value": 6.183685318504922e-231
+    },
+    {
+      "feature": "num_hyphens_host",
+      "ks_stat": 0.25089216352157284,
+      "p_value": 5.09749123863702e-119
+    },
+    {
+      "feature": "unique_char_ratio_host",
+      "ks_stat": 0.24943677025466007,
+      "p_value": 1.255644347459852e-117
+    },
+    {
+      "feature": "is_free_hosting",
+      "ks_stat": 0.22222285055178526,
+      "p_value": 3.537340048614328e-93
+    },
+    {
+      "feature": "sld_entropy",
+      "ks_stat": 0.18650856135537752,
+      "p_value": 1.502540932792362e-65
+    }
+  ],
+  "ablation": [
+    {
+      "accuracy": 0.9568333333333333,
+      "balanced_acc": 0.8018376673408598,
+      "precision": 0.9719387755102041,
+      "recall": 0.6057233704292527,
+      "f1": 0.7463271302644466,
+      "mcc": 0.7483578084220913,
+      "pr_auc": 0.7789564225725567,
+      "roc_auc": 0.8730279996886063,
+      "brier": 0.03756340240521313,
+      "regime": "Original",
+      "model": "Logistic Regression",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9583333333333334,
+      "balanced_acc": 0.8082900603517862,
+      "precision": 0.974937343358396,
+      "recall": 0.6184419713831478,
+      "f1": 0.7568093385214008,
+      "mcc": 0.7580942160532601,
+      "pr_auc": 0.7923053410803507,
+      "roc_auc": 0.8833079906546344,
+      "brier": 0.037051080369385404,
+      "regime": "Original",
+      "model": "Random Forest",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9598333333333333,
+      "balanced_acc": 0.8245679337216678,
+      "precision": 0.9470046082949308,
+      "recall": 0.6534181240063593,
+      "f1": 0.7732831608654751,
+      "mcc": 0.7676655288028571,
+      "pr_auc": 0.7909820452448608,
+      "roc_auc": 0.882905428345537,
+      "brier": 0.03575064614415169,
+      "regime": "Original",
+      "model": "XGBoost",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9595,
+      "balanced_acc": 0.822978108602431,
+      "precision": 0.9467592592592593,
+      "recall": 0.6502384737678856,
+      "f1": 0.7709707822808671,
+      "mcc": 0.7655340190684476,
+      "pr_auc": 0.7926741384323193,
+      "roc_auc": 0.8859977580831404,
+      "brier": 0.035716285635775356,
+      "regime": "Original",
+      "model": "LightGBM",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9596666666666667,
+      "balanced_acc": 0.8244748411876891,
+      "precision": 0.9448275862068966,
+      "recall": 0.6534181240063593,
+      "f1": 0.7725563909774437,
+      "mcc": 0.7666315888998632,
+      "pr_auc": 0.7959466132888544,
+      "roc_auc": 0.8862878397470488,
+      "brier": 0.035426403902886275,
+      "regime": "Original",
+      "model": "PhishGuard Stacking",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9525,
+      "balanced_acc": 0.8267882424573587,
+      "precision": 0.8467741935483871,
+      "recall": 0.6677265500794912,
+      "f1": 0.7466666666666667,
+      "mcc": 0.7270583496939507,
+      "pr_auc": 0.7802009547822054,
+      "roc_auc": 0.8756680388318708,
+      "brier": 0.048006922080517274,
+      "regime": "SMOTE",
+      "model": "Logistic Regression",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9591666666666666,
+      "balanced_acc": 0.8382319640985461,
+      "precision": 0.9016736401673641,
+      "recall": 0.685214626391097,
+      "f1": 0.7786811201445348,
+      "mcc": 0.7653064836254115,
+      "pr_auc": 0.7915877726962138,
+      "roc_auc": 0.8801902047710144,
+      "brier": 0.041599067879497915,
+      "regime": "SMOTE",
+      "model": "Random Forest",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9593333333333334,
+      "balanced_acc": 0.8270959362222902,
+      "precision": 0.9325842696629213,
+      "recall": 0.6597774244833068,
+      "f1": 0.7728119180633147,
+      "mcc": 0.7647790912789588,
+      "pr_auc": 0.7891071729110086,
+      "roc_auc": 0.8817615297841348,
+      "brier": 0.03715130686759949,
+      "regime": "SMOTE",
+      "model": "XGBoost",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9606666666666667,
+      "balanced_acc": 0.8292443165453998,
+      "precision": 0.9455782312925171,
+      "recall": 0.6629570747217806,
+      "f1": 0.7794392523364486,
+      "mcc": 0.7730072188709226,
+      "pr_auc": 0.7889608781982556,
+      "roc_auc": 0.8789953939175795,
+      "brier": 0.03639072976127066,
+      "regime": "SMOTE",
+      "model": "LightGBM",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.959,
+      "balanced_acc": 0.8423497917184053,
+      "precision": 0.890020366598778,
+      "recall": 0.6947535771065183,
+      "f1": 0.7803571428571429,
+      "mcc": 0.7652015310459633,
+      "pr_auc": 0.7917401612488328,
+      "roc_auc": 0.8808055923008775,
+      "brier": 0.03715025191953103,
+      "regime": "SMOTE",
+      "model": "PhishGuard Stacking",
+      "threshold": 0.5
+    },
+    {
+      "accuracy": 0.9568333333333333,
+      "balanced_acc": 0.8151722478280136,
+      "precision": 0.9302325581395349,
+      "recall": 0.6359300476947536,
+      "f1": 0.7554296506137866,
+      "mcc": 0.7486331228875654,
+      "pr_auc": 0.7783796631210489,
+      "roc_auc": 0.8755845663530726,
+      "brier": 0.07649239115451985,
+      "regime": "Cost-Sensitive",
+      "model": "Logistic Regression",
+      "threshold": 0.8255375649052834
+    },
+    {
+      "accuracy": 0.9565,
+      "balanced_acc": 0.8184951628882544,
+      "precision": 0.916289592760181,
+      "recall": 0.643879173290938,
+      "f1": 0.7563025210084033,
+      "mcc": 0.7469909316788697,
+      "pr_auc": 0.7863384255253211,
+      "roc_auc": 0.8819407588121926,
+      "brier": 0.062207145591568785,
+      "regime": "Cost-Sensitive",
+      "model": "Random Forest",
+      "threshold": 0.701508267202331
+    },
+    {
+      "accuracy": 0.9541666666666667,
+      "balanced_acc": 0.8396501082330208,
+      "precision": 0.8403846153846154,
+      "recall": 0.6947535771065183,
+      "f1": 0.7606614447345518,
+      "mcc": 0.7396439356815452,
+      "pr_auc": 0.7822572791801319,
+      "roc_auc": 0.8783797103860187,
+      "brier": 0.055959563702344894,
+      "regime": "Cost-Sensitive",
+      "model": "XGBoost",
+      "threshold": 0.5923959016799927
+    },
+    {
+      "accuracy": 0.9563333333333334,
+      "balanced_acc": 0.8471766914055019,
+      "precision": 0.8495238095238096,
+      "recall": 0.7090620031796503,
+      "f1": 0.7729636048526863,
+      "mcc": 0.7527690262578187,
+      "pr_auc": 0.7898978830525001,
+      "roc_auc": 0.8825317262019815,
+      "brier": 0.054069236048777176,
+      "regime": "Cost-Sensitive",
+      "model": "LightGBM",
+      "threshold": 0.5967214846157165
+    },
+    {
+      "accuracy": 0.9581666666666667,
+      "balanced_acc": 0.8292515685869974,
+      "precision": 0.9108695652173913,
+      "recall": 0.6661367249602543,
+      "f1": 0.7695133149678605,
+      "mcc": 0.7581880742916476,
+      "pr_auc": 0.7906084782032055,
+      "roc_auc": 0.8832674384220268,
+      "brier": 0.03691308083306696,
+      "regime": "Cost-Sensitive",
+      "model": "PhishGuard Stacking",
+      "threshold": 0.6124863427028431
+    }
+  ],
+  "cv_summary": {
+    "pr_auc": {
+      "mean": 0.7954033945384703,
+      "std": 0.012702575699837659
+    },
+    "roc_auc": {
+      "mean": 0.8909492044344021,
+      "std": 0.007537807906540676
+    },
+    "f1": {
+      "mean": 0.777961716736631,
+      "std": 0.00739468683472916
+    },
+    "mcc": {
+      "mean": 0.7662527538252761,
+      "std": 0.007102676490103582
+    }
+  },
+  "mcnemar": {
+    "Logistic Regression": {
+      "n01": 42,
+      "n10": 50,
+      "chi2": 0.5326,
+      "p_value": 0.46551216987418653
+    },
+    "Random Forest": {
+      "n01": 8,
+      "n10": 18,
+      "chi2": 3.1154,
+      "p_value": 0.07755616674366539
+    },
+    "XGBoost": {
+      "n01": 22,
+      "n10": 46,
+      "chi2": 7.7794,
+      "p_value": 0.005284500162983985
+    },
+    "LightGBM": {
+      "n01": 28,
+      "n10": 39,
+      "chi2": 1.4925,
+      "p_value": 0.22182319830680586
+    }
+  },
+  "adversarial": [
+    {
+      "scenario": "Clean Phishing",
+      "metric": "Detection Recall",
+      "PhishGuard": 0.67,
+      "Baseline": 0.5875
+    },
+    {
+      "scenario": "Typosquatting",
+      "metric": "Detection Recall",
+      "PhishGuard": 1.0,
+      "Baseline": 0.3525
+    },
+    {
+      "scenario": "IDN Homoglyph",
+      "metric": "Detection Recall",
+      "PhishGuard": 1.0,
+      "Baseline": 0.595
+    },
+    {
+      "scenario": "Subdomain Padding",
+      "metric": "Detection Recall",
+      "PhishGuard": 0.99,
+      "Baseline": 0.9375
+    },
+    {
+      "scenario": "Benign Query Noise",
+      "metric": "Specificity (1-FPR)",
+      "PhishGuard": 0.995,
+      "Baseline": 0.9875
+    }
+  ],
+  "perm_importance": [
+    {
+      "feature": "num_subdomains",
+      "importance_mean": 0.15124830993266167,
+      "importance_std": 0.006779202434582082
+    },
+    {
+      "feature": "num_dots_host",
+      "importance_mean": 0.13198998712450732,
+      "importance_std": 0.0033098521349937265
+    },
+    {
+      "feature": "is_abuse_tld",
+      "importance_mean": 0.04030628351169139,
+      "importance_std": 0.0021842568096783754
+    },
+    {
+      "feature": "tld_len",
+      "importance_mean": 0.011514713649010777,
+      "importance_std": 0.0017507881050785317
+    },
+    {
+      "feature": "host_len",
+      "importance_mean": 0.010544934723295629,
+      "importance_std": 0.002541966540453594
+    },
+    {
+      "feature": "sld_len",
+      "importance_mean": 0.010175263558264147,
+      "importance_std": 0.00147690329105155
+    },
+    {
+      "feature": "kl_div_english",
+      "importance_mean": 0.009921882471534516,
+      "importance_std": 0.0018422550447065285
+    },
+    {
+      "feature": "is_free_hosting",
+      "importance_mean": 0.009613475613158274,
+      "importance_std": 0.0019109059059108026
+    },
+    {
+      "feature": "sld_entropy",
+      "importance_mean": 0.008024581291631739,
+      "importance_std": 0.0010673379244932307
+    },
+    {
+      "feature": "num_digits_host",
+      "importance_mean": 0.007245832198448987,
+      "importance_std": 0.0024366600533554327
+    },
+    {
+      "feature": "char_continuation_rate",
+      "importance_mean": 0.0036904505092320793,
+      "importance_std": 0.00259610209653459
+    },
+    {
+      "feature": "max_consonant_run",
+      "importance_mean": 0.003074140543000059,
+      "importance_std": 0.0007818121311592016
+    }
+  ],
+  "confusion_matrix": [
+    [
+      5330,
+      41
+    ],
+    [
+      210,
+      419
+    ]
+  ],
+  "elapsed_seconds": 185.52
+}

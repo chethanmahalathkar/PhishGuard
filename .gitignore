@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+
+# Raw 54 MB PhiUSIIL CSV excluded (available from UCI ML Repository ID 967);
+# benchmark_sample.csv and trained models/phishguard_bundle.joblib are included for instant demo use.
+data/PhiUSIIL_Phishing_URL_Dataset.csv
